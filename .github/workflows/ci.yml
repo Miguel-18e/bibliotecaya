@@ -1,0 +1,19 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+jobs:
+  pruebas:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20, cache: npm }
+      - run: npm ci
+      - name: Pruebas con cobertura (falla si baja del umbral)
+        run: npm run coverage
+      - name: Prueba de rendimiento
+        run: npm run perf
+      - name: Guardar reporte de cobertura
+        uses: actions/upload-artifact@v4
+        with: { name: reporte-cobertura, path: coverage/ }

@@ -1,0 +1,21 @@
+{
+  "name": "bibliotecaya",
+  "version": "1.0.0",
+  "description": "API de préstamos para una biblioteca universitaria (proyecto de Construcción y Prueba de Software)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "jest",
+    "coverage": "jest --coverage",
+    "perf": "node tests/perf/search-perf.js"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": ["**/tests/unit/**/*.test.js", "**/tests/api/**/*.test.js"],
+    "collectCoverageFrom": ["src/**/*.js", "!src/server.js"],
+    "coverageReporters": ["text", "html", "lcov"],
+    "coverageThreshold": { "global": { "lines": 80, "branches": 70 } }
+  },
+  "dependencies": { "express": "^4.19.2" },
+  "devDependencies": { "jest": "^29.7.0", "supertest": "^7.0.0" }
+}
